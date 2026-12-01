@@ -36,9 +36,9 @@ dependencies = [
     "click<=8.5.1,>=7.1",
     "fsspec<=2026.9.0,>=2021.4.0",
     "numpy<=2.5.5,>=1.22.0",
-    "pandas<=3.1.1,>=1.0.0",
+    "pandas<=3.1.2,>=1.0.0",
     "pyarrow<=26.0.1,>=14.0.1",
-    "pyyaml<=6.0.3,>=5.4.0",
+    "pyyaml<=6.0.4,>=5.4.0",
     "scikit-learn<=1.9.1,>=0.22.0",
 ]
 optional-dependencies.all = [
@@ -67,7 +67,7 @@ optional-dependencies.intake = [
     "intake<=2.0.9,>=0.5.2",
 ]
 optional-dependencies.jsonpath = [
-    "jsonpath-ng<=1.16.0,>=1.5.3",
+    "jsonpath-ng<=1.17.0,>=1.5.3",
 ]
 optional-dependencies.ops = [
     "bumpver",
