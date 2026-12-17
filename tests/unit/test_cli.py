@@ -108,3 +108,27 @@ def test_search_cli_exp_fail(rubicon_local_filesystem_client_with_project):
     assert "No project with name 'NON-EXISTENT-PROJECT' found." in result_b.output
     assert result_a.exit_code == 1
     assert result_b.exit_code == 1
+
+
+@patch("dash.Dash.run")
+@patch("rubicon_ml.client.rubicon.Rubicon.get_project")
+def test_cli_ui_port(mock_get_project, mock_run, rubicon_and_project_client, viz_experiments):
+    _, project = rubicon_and_project_client
+    mock_get_project.return_value = project
+
+    runner = CliRunner()
+    result = runner.invoke(
+        cli,
+        ["ui", "--root-dir", "/path/to/root", "--project-name", "test", "--port", "8051"],
+    )
+
+    assert result.exit_code == 0, result.output
+    assert mock_run.call_args.kwargs["port"] == 8051
+
+
+def test_cli_ui_port_not_an_int():
+    runner = CliRunner()
+    result = runner.invoke(cli, ["ui", "--root-dir", "/path/to/root", "--port", "abc"])
+
+    assert result.exit_code == 2
+    assert "'abc' is not a valid integer" in result.output
