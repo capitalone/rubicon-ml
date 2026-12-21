@@ -18,7 +18,7 @@ numpy==2.5.5
     #   scipy
 pandas==3.1.2
     # via rubicon-ml (pyproject.toml)
-pyarrow==26.0.1
+pyarrow==27.0.0
     # via rubicon-ml (pyproject.toml)
 python-dateutil==4.0.0
     # via pandas
