@@ -179,6 +179,9 @@ class VizBase:
                 DeprecationWarning,
             )
 
+        # `run_server_kwargs` defaults to a dict shared by every call, so edit a copy
+        run_server_kwargs = dict(run_server_kwargs)
+
         if height is not None:
             run_server_kwargs["jupyter_height"] = height
         if width is not None:
